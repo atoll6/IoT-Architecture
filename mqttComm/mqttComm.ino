@@ -15,11 +15,8 @@ struct ProcessedData {
 };
 
 ProcessedData processedData;
-
 WiFiClient sensorNode; // Create wifi client object to use wifi
-
 PubSubClient client(sensorNode); //create mqtt client
-
 StaticJsonDocument<200> data; //create json object of size 200 bytes
 
 const char* topic = "bsec/data"; // Name of topic to publish to
