@@ -1,3 +1,5 @@
+#pragma once
+
 struct SensorData{
   float Temperature, Humidity, Pressure, GasR;
 };
@@ -10,4 +12,4 @@ struct ProcessedData {
 };
 
 static_assert(sizeof(ProcessedData) == 28,
-              "ProcessedData must be exactly 28 bytes")
+              "ProcessedData must be exactly 28 bytes");

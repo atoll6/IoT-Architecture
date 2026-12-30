@@ -81,6 +81,7 @@ SensorData readSensorData() {
   info.GasR = static_cast<float>(bme.gas_resistance);
 
   return info;
+#endif
 }
 
 
