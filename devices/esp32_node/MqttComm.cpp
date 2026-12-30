@@ -1,26 +1,19 @@
-#include <WiFi.h> 
+#include "MqttComm.h"
+#include "config.h"
+
+#include <Arduino.h>
+#include <WiFi.h>
 #include <PubSubClient.h>
 #include <ArduinoJson.h>
 
-#define PORT 1883
-#define SSID  "SSID"
-#define PASSWORD  "PASSWORD%"
+static ProcessedData processedData;
 
-#define MQTT_SERVER "BROKER_IP"
-#define MQTT_USER "USER_ID"
-#define MQTT_PASSWORD "MQTT_USER_PASSWORD"
+static WiFiClient sensorNode; // Create wifi client object to use wifi
+static PubSubClient client(sensorNode); //create mqtt client
 
-ProcessedData processedData;
+static StaticJsonDocument<200> data; //create json object of size 200 bytes
 
-WiFiClient sensorNode; // Create wifi client object to use wifi
-PubSubClient client(sensorNode); //create mqtt client
-
-StaticJsonDocument<200> data; //create json object of size 200 bytes
-
-const char* topic = "bsec/data"; // Name of topic to publish to
-const char* esp_id = "Node 1"; // !!!!!!!! CHANGE FOR EACH NODE !!!!!!!!!!!!
-
-void connect_wifi(){ //Function to establish wifi connection
+static void connect_wifi(){ //Function to establish wifi connection
   Serial.println("Connecting WiFi...");
   WiFi.begin(SSID, PASSWORD);
 
@@ -31,13 +24,13 @@ void connect_wifi(){ //Function to establish wifi connection
   Serial.println("Connected to WiFi.");
 }
 
-void reconnect_mqtt(){ //Function to set up the mqtt communication
+static void reconnect_mqtt(){ //Function to set up the mqtt communication
   client.setServer(MQTT_SERVER, PORT);
   Serial.println("Connecting MQTT...");
   
   while(!client.connected()){ //keep trying until connected to mqtt
 
-    if(client.connect(esp_id, MQTT_USER, MQTT_PASSWORD)){ 
+    if(client.connect(ESP_NODE_ID, MQTT_USER, MQTT_PASSWORD)){ 
       Serial.println("MQTT connected.");
     } 
     else { //Print status code for reason for failed connection
@@ -65,7 +58,8 @@ void data_to_send(char* output, size_t size){
   serializeJson(data, output, size); // Flattens the json data object into text able to send over mqtt
 }
 
-void publish_sensor_values(){
+void publish_sensor_values(const ProcessedData& incomingData){
+  processedData = incomingData;
   if(!client.connected()) reconnect_mqtt(); //if no mqtt connection exists, try reconnecting
 
   // Format data into string and publish it
@@ -78,13 +72,11 @@ void publish_sensor_values(){
   Serial.println(buffer);
 }
 
-void setup(){
-  Serial.begin(115200);
+void beginMqtt(){
   connect_wifi();
   reconnect_mqtt();
 }
 
-void loop(){
-  publish_sensor_values();
+void mqttLoop(){
   client.loop();
 }
