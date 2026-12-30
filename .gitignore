@@ -3,3 +3,5 @@ devices/esp32_node/secrets.h
 *.psk
 psk.txt
 .DS_Store
+build/
+.vscode/
