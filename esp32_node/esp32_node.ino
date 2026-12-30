@@ -1,3 +1,4 @@
+#include <Arduino.h>
 #include "config.h"
 #include "DataTypes.h"
 #include "SensorReader.h"

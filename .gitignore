@@ -1,7 +1,9 @@
-devices/esp32_node/secrets.h
+esp32_node/secrets.h
 *.passwd
 *.psk
 psk.txt
 .DS_Store
 build/
 .vscode/
+.pio/
+platformio.ini

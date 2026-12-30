@@ -15,7 +15,7 @@ static StaticJsonDocument<200> data; //create json object of size 200 bytes
 
 static void connect_wifi(){ //Function to establish wifi connection
   Serial.println("Connecting WiFi...");
-  WiFi.begin(SSID, PASSWORD);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 
   while(WiFi.status() != WL_CONNECTED){ // keep trying to connect to wifi
     Serial.print(".");
@@ -25,7 +25,7 @@ static void connect_wifi(){ //Function to establish wifi connection
 }
 
 static void reconnect_mqtt(){ //Function to set up the mqtt communication
-  client.setServer(MQTT_SERVER, PORT);
+  client.setServer(MQTT_SERVER, MQTT_PORT);
   Serial.println("Connecting MQTT...");
   
   while(!client.connected()){ //keep trying until connected to mqtt
@@ -43,7 +43,7 @@ static void reconnect_mqtt(){ //Function to set up the mqtt communication
 }
 
 void bsec_values(){ // initialize key:value pairs of sensor data into the json object
-  data["id"] = esp_id; 
+  data["id"] = ESP_NODE_ID; 
   data["compensatedTemp"] = processedData.compensatedTemp;
   data["compensatedHum"] = processedData.compensatedHum;
   data["pressure"] = processedData.pressure;
@@ -65,7 +65,7 @@ void publish_sensor_values(const ProcessedData& incomingData){
   // Format data into string and publish it
   char buffer[200];
   data_to_send(buffer, sizeof(buffer));
-  client.publish(topic, buffer, false);
+  client.publish(MQTT_TOPIC, buffer, false);
   delay(500);
 
   Serial.print("Data published: ");
