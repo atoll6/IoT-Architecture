@@ -1,6 +1,8 @@
+#include "DataProcessor.h"
 #include <bsec2.h>
+#include <Arduino.h>
 
-const uint8_t IDS[] = {
+static const uint8_t IDS[] = {
   BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_TEMPERATURE,
   BSEC_OUTPUT_SENSOR_HEAT_COMPENSATED_HUMIDITY,
   BSEC_OUTPUT_CO2_EQUIVALENT,
@@ -8,13 +10,9 @@ const uint8_t IDS[] = {
   BSEC_OUTPUT_IAQ
 };
 
-struct ProcessedData {
-  float compensatedTemp, compensatedHum, pressure, gasResistance, eCO2, bVoC, IAQ;
-};
+static void *bsec = nullptr; 
 
-void *bsec; 
-
-void setup() {
+void beginDataProcessor() {
   bsec = malloc(bsec_get_instance_size_m());
   bsec_init_m(bsec);
   bsec_sensor_configuration_t req[5], required[BSEC_MAX_PHYSICAL_SENSOR];
@@ -51,5 +49,3 @@ ProcessedData process(float temp, float humidity, float pressure, float gasResis
 
   return output;
 }
-
-void loop() {}
