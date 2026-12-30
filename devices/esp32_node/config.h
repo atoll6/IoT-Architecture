@@ -8,17 +8,9 @@
 #define SDA_PIN 8
 #define SCL_PIN 9
 
-// Security mode:
-//   MQTT_SEC_PSK      (1) = TLS 1.2 with Pre-Shared Key (current setup)
-//   MQTT_SEC_TLS_CERT (2) = Certificate-based TLS (future upgrade)
-#define MQTT_SEC_PSK      1
-#define MQTT_SEC_TLS_CERT 2
-#define MQTT_SECURITY_MODE MQTT_SEC_PSK
-
 // BSEC2 Low-Power mode (BSEC_SAMPLE_RATE_LP) expects 1 sample every 3000 ms
 #define SAMPLE_INTERVAL_MS 3000UL
 
 #define MQTT_TOPIC       "bsec/data"
-#define MQTT_BUFFER_SIZE 512
 
 #include "secrets.h"
