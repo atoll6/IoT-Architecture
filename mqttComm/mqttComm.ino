@@ -10,10 +10,6 @@
 #define MQTT_USER "USER_ID"
 #define MQTT_PASSWORD "MQTT_USER_PASSWORD"
 
-struct ProcessedData {
-  float compensatedTemp, compensatedHum, pressure, gasResistance, eCO2, bVoC, IAQ;
-};
-
 ProcessedData processedData;
 
 WiFiClient sensorNode; // Create wifi client object to use wifi

@@ -8,10 +8,6 @@ const uint8_t IDS[] = {
   BSEC_OUTPUT_IAQ
 };
 
-struct ProcessedData {
-  float compensatedTemp, compensatedHum, pressure, gasResistance, eCO2, bVoC, IAQ;
-};
-
 void *bsec; 
 
 void setup() {
