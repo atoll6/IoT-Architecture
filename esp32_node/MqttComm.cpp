@@ -11,7 +11,7 @@ static ProcessedData processedData;
 static WiFiClient sensorNode; // Create wifi client object to use wifi
 static PubSubClient client(sensorNode); //create mqtt client
 
-static StaticJsonDocument<200> data; //create json object of size 200 bytes
+static JsonDocument data; //create json object of size 200 bytes
 
 static void connect_wifi(){ //Function to establish wifi connection
   Serial.println("Connecting WiFi...");
